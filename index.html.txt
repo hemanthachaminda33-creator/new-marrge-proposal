@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marry Me - සුදුසු සහකරු/සහකාරිය සොයා ගන්න</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --platinum: #E5E4E2;
+            --rose-gold: #B76E79;
+            --deep-red: #8B0000;
+            --cream: #FFF8DC;
+            --dark: #2C1810;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--gold), var(--rose-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section with Cover Photo Theme */
+        .hero {
+            margin-top: 70px;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="%23D4AF37" stroke-width="0.5" opacity="0.3"/></svg>');
+            background-size: 100px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            background: linear-gradient(45deg, #fff, var(--gold), var(--rose-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--cream);
+        }
+
+        .whatsapp-notice {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+            transform: scale(1);
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-notice:hover {
+            transform: scale(1.05);
+        }
+
+        .whatsapp-notice i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .whatsapp-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        /* Membership Categories */
+        .categories {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--gold);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .category-card:hover::before {
+            opacity: 1;
+        }
+
+        .category-card.gold {
+            border-color: var(--gold);
+            box-shadow: 0 0 30px rgba(212,175,55,0.2);
+        }
+
+        .category-card.platinum {
+            border-color: var(--platinum);
+            box-shadow: 0 0 30px rgba(229,228,226,0.2);
+        }
+
+        .category-card.free {
+            border-color: #888;
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .gold .category-icon { color: var(--gold); }
+        .platinum .category-icon { color: var(--platinum); }
+        .free .category-icon { color: #888; }
+
+        .category-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-tag {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .profile-mini {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .profile-mini:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .profile-mini img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-mini .name {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .profile-mini .age {
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+
+        .badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--gold);
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* Add Profile Section */
+        .add-profile {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, #1a1a3e 0%, #0f0f23 100%);
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.05);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(212,175,55,0.3);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(212,175,55,0.3);
+            border-radius: 10px;
+            background: rgba(0,0,0,0.3);
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(212,175,55,0.3);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .photo-upload {
+            border: 2px dashed var(--gold);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .photo-upload:hover {
+            background: rgba(212,175,55,0.1);
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--gold), var(--rose-gold));
+            color: #000;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212,175,55,0.4);
+        }
+
+        /* Profile Detail Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a3e, #0f0f23);
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 2px solid var(--gold);
+            position: relative;
+        }
+
+        .modal-header {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, var(--gold), var(--rose-gold));
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: -50px;
+        }
+
+        .modal-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            object-fit: cover;
+            margin-bottom: -75px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .modal-body {
+            padding: 5rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .modal-name {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .detail-item {
+            background: rgba(255,255,255,0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .detail-label {
+            font-size: 0.8rem;
+            color: #aaa;
+            text-transform: uppercase;
+        }
+
+        .detail-value {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0,0,0,0.5);
+            border: none;
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 2px solid var(--gold);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: var(--gold);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--rose-gold);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .form-row { grid-template-columns: 1fr; }
+            .cards-container { grid-template-columns: 1fr; }
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <i class="fas fa-ring"></i>
+            Marry Me
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">මුල් පිටුව</a></li>
+            <li><a href="#categories">කාණ්ඩ</a></li>
+            <li><a href="#add-profile">යෝජනාව එක් කරන්න</a></li>
+            <li><a href="#contact">සම්බන්ධතාවය</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Marry Me</h1>
+            <p>ඔබේ ජීවිත සහකරු/සහකාරිය සොයා ගන්න</p>
+            
+            <div class="whatsapp-notice">
+                <i class="fab fa-whatsapp"></i>
+                <h3>නව යෝජනාවක් එක් කිරීමට</h3>
+                <p>වලංගු ජාතික හැඳුනුම්පත යොමු කරන්න</p>
+                <a href="https://wa.me/94782740199" class="whatsapp-number">
+                    <i class="fab fa-whatsapp"></i> 078 274 0199
+                </a>
+            </div>
+            
+            <p style="font-size: 1rem; margin-top: 1rem; opacity: 0.9;">
+                <i class="fas fa-shield-alt"></i> ආරක්ෂිත සේවාව | <i class="fas fa-check-circle"></i> සත්‍යාපිත පැතිකඩ | <i class="fas fa-heart"></i> සාර්ථක මංගල යෝජනා
+            </p>
+        </div>
+    </section>
+
+    <!-- Membership Categories -->
+    <section class="categories" id="categories">
+        <h2 class="section-title">සාමාජිකත්ව කාණ්ඩ</h2>
+        
+        <div class="cards-container">
+            <!-- Free Category -->
+            <div class="category-card free">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3 class="category-title">නොමිලේ</h3>
+                    <div class="price-tag">රු. 0.00</div>
+                </div>
+                <p style="text-align: center; margin-bottom: 1rem; color: #aaa;">මූලික විශේෂාංග සමඟ</p>
+                <div class="profiles-grid" id="free-profiles"></div>
+            </div>
+
+            <!-- Gold Category -->
+            <div class="category-card gold">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3 class="category-title">රන්</h3>
+                    <div class="price-tag">රු. 2,500/මාසය</div>
+                </div>
+                <p style="text-align: center; margin-bottom: 1rem; color: var(--gold);">විශේෂිත ප්‍රදර්ශනය සහිත</p>
+                <div class="profiles-grid" id="gold-profiles"></div>
+            </div>
+
+            <!-- Platinum Category -->
+            <div class="category-card platinum">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="category-title">ප්ලැටිනම්</h3>
+                    <div class="price-tag">රු. 5,000/මාසය</div>
+                </div>
+                <p style="text-align: center; margin-bottom: 1rem; color: var(--platinum);">උසස්ම ප්‍රමුඛතාවය</p>
+                <div class="profiles-grid" id="platinum-profiles"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Profile Section -->
+    <section class="add-profile" id="add-profile">
+        <h2 class="section-title">නව යෝජනාව එක් කරන්න</h2>
+        
+        <div class="form-container">
+            <form id="profileForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> සම්පූර්ණ නම</label>
+                        <input type="text" name="fullName" required placeholder="ඔබේ සම්පූර්ණ නම">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-venus-mars"></i> ලිංගිකත්වය</label>
+                        <select name="gender" required>
+                            <option value="">තෝරන්න</option>
+                            <option value="male">පුරුෂ</option>
+                            <option value="female">ස්ත්‍රී</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-birthday-cake"></i> වයස</label>
+                        <input type="number" name="age" min="18" max="70" required placeholder="වයස">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-ring"></i> විවාහක තත්ත්වය</label>
+                        <select name="maritalStatus" required>
+                            <option value="">තෝරන්න</option>
+                            <option value="never">කිසිවිටෙක විවාහ නොවූ</option>
+                            <option value="divorced">දික්කසාද වූ</option>
+                            <option value="widowed">වැන්දඹු</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-briefcase"></i> රැකියාව</label>
+                        <input type="text" name="occupation" required placeholder="රැකියාව">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-map-marker-alt"></i> ප්‍රදේශය</label>
+                        <input type="text" name="location" required placeholder="නගරය/ප්‍රදේශය">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-star"></i> සාමාජිකත්ව කාණ්ඩය</label>
+                    <select name="category" required>
+                        <option value="free">නොමිලේ</option>
+                        <option value="gold">රන් (රු. 2,500)</option>
+                        <option value="platinum">ප්ලැටිනම් (රු. 5,000)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-image"></i> ප්‍රොෆයිල් ඡායාරූපය</label>
+                    <div class="photo-upload" onclick="document.getElementById('photoInput').click()">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; color: var(--gold); margin-bottom: 0.5rem;"></i>
+                        <p>ඡායාරූපය තෝරන්න හෝ මෙහි ඇද දමන්න</p>
+                        <input type="file" id="photoInput" accept="image/*" style="display: none;" onchange="previewPhoto(this)">
+                        <img id="photoPreview" style="max-width: 200px; margin-top: 1rem; border-radius: 10px; display: none;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-info-circle"></i> තම පිළිබඳ විස්තර</label>
+                    <textarea name="bio" rows="4" placeholder="ඔබේ පිළිබඳ කෙටි විස්තරයක්..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> දුරකථන අංකය</label>
+                    <input type="tel" name="phone" required placeholder="071 234 5678">
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> යෝජනාව ඇතුළත් කරන්න
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Profile Detail Modal -->
+    <div id="profileModal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div class="modal-header">
+                <img id="modalImg" src="" alt="Profile" class="modal-avatar">
+            </div>
+            <div class="modal-body">
+                <h2 id="modalName" class="modal-name"></h2>
+                <p id="modalBio" style="color: #ccc; margin-bottom: 1rem;"></p>
+                
+                <div class="modal-details">
+                    <div class="detail-item">
+                        <div class="detail-label">වයස</div>
+                        <div class="detail-value" id="modalAge"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">රැකියාව</div>
+                        <div class="detail-value" id="modalOccupation"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">ප්‍රදේශය</div>
+                        <div class="detail-value" id="modalLocation"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">දුරකථන</div>
+                        <div class="detail-value" id="modalPhone"></div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="contactProfile()">
+                    <i class="fab fa-whatsapp"></i> WhatsApp හරහා සම්බන්ධ වන්න
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <h3 style="color: var(--gold); margin-bottom: 1rem;">Marry Me</h3>
+            <p>ඔබේ ජීවිත සහකරු/සහකාරිය සොයා ගැනීමේ විශ්වසනීයම ස්ථානය</p>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/94782740199"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+            
+            <p style="color: #666; font-size: 0.9rem;">
+                <i class="fas fa-phone"></i> 078 274 0199 | 
+                <i class="fas fa-map-marker-alt"></i> ශ්‍රී ලංකාව
+            </p>
+            <p style="color: #444; margin-top: 1rem; font-size: 0.8rem;">
+                &copy; 2024 Marry Me. සියලු හිමිකම් ඇවිරිණි.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample profiles data
+        let profiles = [
+            {
+                id: 1,
+                name: "කමල් පෙරේරා",
+                age: 28,
+                gender: "male",
+                occupation: "Software Engineer",
+                location: "කොළඹ",
+                phone: "077 123 4567",
+                category: "platinum",
+                bio: "ආගමික, ගුණාත්මක යුවතියක් සොයමින්",
+                image: "https://randomuser.me/api/portraits/men/1.jpg"
+            },
+            {
+                id: 2,
+                name: "නිමලි ප්‍රනාන්දු",
+                age: 25,
+                gender: "female",
+                occupation: "Doctor",
+                location: "ගාල්ල",
+                phone: "076 234 5678",
+                category: "gold",
+                bio: "ආදරණීය සහකරුවෙකු සොයමින්",
+                image: "https://randomuser.me/api/portraits/women/2.jpg"
+            },
+            {
+                id: 3,
+                name: "සුනිල් සිල්වා",
+                age: 32,
+                gender: "male",
+                occupation: "Businessman",
+                location: "මහනුවර",
+                phone: "071 345 6789",
+                category: "free",
+                bio: "පවුල්කාරී කාන්තාවක් සොයමින්",
+                image: "https://randomuser.me/api/portraits/men/3.jpg"
+            },
+            {
+                id: 4,
+                name: "සඳමාලි වික්‍රමසිංහ",
+                age: 27,
+                gender: "female",
+                occupation: "Teacher",
+                location: "කෑගල්ල",
+                phone: "078 456 7890",
+                category: "platinum",
+                bio: "වගකීම්කාරී සහකරුවෙකු අපේක්ෂා කරමි",
+                image: "https://randomuser.me/api/portraits/women/4.jpg"
+            },
+            {
+                id: 5,
+                name: "අමල් ජයසුන්දර",
+                age: 30,
+                gender: "male",
+                occupation: "Accountant",
+                location: "රත්නපුර",
+                phone: "075 567 8901",
+                category: "gold",
+                bio: "සරල ජීවිතයක් ගත කිරීමට කැමති",
+                image: "https://randomuser.me/api/portraits/men/5.jpg"
+            },
+            {
+                id: 6,
+                name: "රුවිනි ප්‍රනාන්දු",
+                age: 24,
+                gender: "female",
+                occupation: "Nurse",
+                location: "මාතලේ",
+                phone: "072 678 9012",
+                category: "free",
+                bio: "ආදරණීය සහකරුවෙකු සොයමින්",
+                image: "https://randomuser.me/api/portraits/women/6.jpg"
+            }
+        ];
+
+        // Load profiles
+        function loadProfiles() {
+            const categories = ['free', 'gold', 'platinum'];
+            
+            categories.forEach(cat => {
+                const container = document.getElementById(`${cat}-profiles`);
+                const catProfiles = profiles.filter(p => p.category === cat);
+                
+                container.innerHTML = catProfiles.map(profile => `
+                    <div class="profile-mini" onclick="openModal(${profile.id})">
+                        ${cat === 'platinum' ? '<span class="badge">VIP</span>' : ''}
+                        ${cat === 'gold' ? '<span class="badge" style="background: #CD7F32;">GOLD</span>' : ''}
+                        <img src="${profile.image}" alt="${profile.name}">
+                        <div class="name">${profile.name}</div>
+                        <div class="age">${profile.age} වසර</div>
+                    </div>
+                `).join('');
+            });
+        }
+
+        // Preview photo upload
+        function previewPhoto(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('photoPreview');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Form submission
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const newProfile = {
+                id: profiles.length + 1,
+                name: formData.get('fullName'),
+                age: formData.get('age'),
+                gender: formData.get('gender'),
+                occupation: formData.get('occupation'),
+                location: formData.get('location'),
+                phone: formData.get('phone'),
+                category: formData.get('category'),
+                bio: formData.get('bio') || 'විස්තරයක් ලබා දී නැත',
+                image: document.getElementById('photoPreview').src || 'https://via.placeholder.com/150'
+            };
+            
+            profiles.push(newProfile);
+            loadProfiles();
+            
+            alert('යෝජනාව සාර්ථකව ඇතුළත් කරන ලදී!');
+            e.target.reset();
+            document.getElementById('photoPreview').style.display = 'none';
+        });
+
+        // Modal functions
+        let currentProfile = null;
+
+        function openModal(id) {
+            currentProfile = profiles.find(p => p.id === id);
+            if (!currentProfile) return;
+            
+            document.getElementById('modalImg').src = currentProfile.image;
+            document.getElementById('modalName').textContent = currentProfile.name;
+            document.getElementById('modalBio').textContent = currentProfile.bio;
+            document.getElementById('modalAge').textContent = currentProfile.age + ' වසර';
+            document.getElementById('modalOccupation').textContent = currentProfile.occupation;
+            document.getElementById('modalLocation').textContent = currentProfile.location;
+            document.getElementById('modalPhone').textContent = currentProfile.phone;
+            
+            document.getElementById('profileModal').style.display = 'flex';
+        }
+
+        function closeModal(event) {
+            if (!event || event.target.id === 'profileModal') {
+                document.getElementById('profileModal').style.display = 'none';
+            }
+        }
+
+        function contactProfile() {
+            if (currentProfile) {
+                window.open(`https://wa.me/94${currentProfile.phone.replace(/\D/g, '')}`, '_blank');
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', loadProfiles);
+    </script>
+</body>
+</html>
